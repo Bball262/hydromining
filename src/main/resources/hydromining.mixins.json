@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.bball_262.hydromining.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BrushItemMixin",
+    "ShovelItemMixin"
+  ],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
