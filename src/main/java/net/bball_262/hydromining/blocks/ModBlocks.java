@@ -2,6 +2,7 @@ package net.bball_262.hydromining.blocks;
 
 import net.bball_262.hydromining.Hydromining;
 import net.bball_262.hydromining.blocks.block.DirtLayerBlock;
+import net.bball_262.hydromining.blocks.block.SieveBlock;
 import net.bball_262.hydromining.items.ModItems;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
@@ -19,8 +20,10 @@ import java.util.function.Supplier;
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Hydromining.MOD_ID);
     public static final DeferredBlock<Block> DIRT_LAYER = registerBlock("dirt_layer",
-            () -> new DirtLayerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW)
-                    .sound(SoundType.GRAVEL).mapColor(MapColor.DIRT)));
+            () -> new DirtLayerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT)));
+    public static final DeferredBlock<Block> SIEVE = registerBlock("sieve",
+            () -> new SieveBlock(BlockBehaviour.Properties.of().strength(1F)
+                    .sound(SoundType.BAMBOO).mapColor(MapColor.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {
         ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));

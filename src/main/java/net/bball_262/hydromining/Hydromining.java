@@ -1,7 +1,12 @@
 package net.bball_262.hydromining;
 
 import net.bball_262.hydromining.blocks.ModBlocks;
+import net.bball_262.hydromining.blocks.entity.ModBlockEntities;
+import net.bball_262.hydromining.items.ModCreativeModeTabs;
 import net.bball_262.hydromining.items.ModItems;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.neoforge.client.CreativeModeTabSearchRegistry;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -25,6 +30,8 @@ public class Hydromining {
 
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        ModCreativeModeTabs.TABS.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);

@@ -1,4 +1,5 @@
 {
   "block.hydromining.dirt_layer": "Dirt",
-  "hydromining.mining": "mining"
+  "block.hydromining.sieve": "Sieve",
+  "tab.hydromining": "Hydromining"
 }

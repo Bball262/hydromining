@@ -1,9 +1,21 @@
 package net.bball_262.hydromining.blocks.block;
 
+import net.bball_262.hydromining.Hydromining;
 import net.bball_262.hydromining.blocks.ModBlocks;
+import net.bball_262.hydromining.items.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -19,11 +31,19 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class DirtLayerBlock extends Block implements SimpleWaterloggedBlock {
     public static final IntegerProperty LAYERS;
@@ -72,6 +92,7 @@ public class DirtLayerBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState blockState = context.getLevel().getBlockState(context.getClickedPos());
+        FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
 
         if (blockState.getFluidState() != Fluids.EMPTY.defaultFluidState()) {
             blockState = blockState.trySetValue(WATERLOGGED, true);
@@ -80,10 +101,6 @@ public class DirtLayerBlock extends Block implements SimpleWaterloggedBlock {
         if (blockState.is(this)) {
             BlockState newBlockState = blockState.setValue(LAYERS, Math.min(8, blockState.getValue(LAYERS) + 1));
 
-            if (newBlockState.getValue(LAYERS) > 5) {
-                newBlockState = newBlockState.setValue(WATERLOGGED, false);
-            }
-
             if (newBlockState.getValue(LAYERS) > 7) {
                 return Blocks.DIRT.defaultBlockState();
             }
@@ -91,7 +108,7 @@ public class DirtLayerBlock extends Block implements SimpleWaterloggedBlock {
             return newBlockState;
         }
 
-        return super.getStateForPlacement(context);
+        return super.getStateForPlacement(context).setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
     }
 
     @Override
@@ -99,20 +116,74 @@ public class DirtLayerBlock extends Block implements SimpleWaterloggedBlock {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
-    public void brush(BlockHitResult blockHitResult, Level level, BlockState blockState) {
+    public void brush(BlockHitResult blockHitResult, Level level, BlockState blockState, ItemStack stack, LivingEntity entity) {
         if (!level.isClientSide) {
             this.ticksToBrush++;
 
             if (this.ticksToBrush >= 20) {
                 this.ticksToBrush = 0;
+                stack.hurtAndBreak(1, entity, entity.getEquipmentSlotForItem(stack));
                 level.destroyBlock(blockHitResult.getBlockPos(), false);
                 if (blockState.getValue(DirtLayerBlock.LAYERS) > 1) {
                     BlockState newBlockState = blockState.setValue(DirtLayerBlock.LAYERS,
                             Math.max((blockState.getValue(DirtLayerBlock.LAYERS) - 1), 1));
                     level.setBlock(blockHitResult.getBlockPos(), newBlockState, 3);
                 }
+
+                LootTable table = level.getServer()
+                        .reloadableRegistries()
+                        .getLootTable(
+                                ResourceKey.create(
+                                        Registries.LOOT_TABLE,
+                                        ResourceLocation.fromNamespaceAndPath(
+                                        Hydromining.MOD_ID,
+                                        "blocks/dirt_pool"
+                                )
+                        ));
+
+                LootParams params = new LootParams.Builder((ServerLevel) level)
+                        .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(blockHitResult.getBlockPos()))
+                        .create(LootContextParamSets.CHEST);
+
+                List<ItemStack> loot = table.getRandomItems(params);
+
+                for (ItemStack lootStack : loot) {
+                    RandomSource random = RandomSource.create();
+
+                    ItemEntity item = new ItemEntity(level,
+                            blockHitResult.getBlockPos().getX() + 0.5F,
+                            blockHitResult.getBlockPos().getY() + 0.5F,
+                            blockHitResult.getBlockPos().getZ() + 0.5F,
+                            lootStack,
+                            Mth.randomBetween(random, -1, 1) * 0.1D,
+                            Mth.randomBetween(random, -1, 1) * 0.1D,
+                            Mth.randomBetween(random, -1, 1) * 0.1D);
+
+                    level.addFreshEntity(item);
+                }
             }
         }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!level.isClientSide) {
+            if (!movedByPiston) {
+                RandomSource source = RandomSource.create();
+
+                int layers = state.getValue(LAYERS);
+                ItemStack stack = new ItemStack(ModBlocks.DIRT_LAYER, layers);
+                ItemEntity entity = new ItemEntity(level, pos.getX() +.5F, pos.getY() + .5F, pos.getZ() +.5F,
+                        stack,
+                        source.nextIntBetweenInclusive(-1, 1) * 0.1F,
+                        0.5F,
+                        source.nextIntBetweenInclusive(-1, 1) * 0.1F);
+
+                level.addFreshEntity(entity);
+            }
+        }
+
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     static {

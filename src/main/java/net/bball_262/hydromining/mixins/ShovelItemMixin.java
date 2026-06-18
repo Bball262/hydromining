@@ -3,8 +3,12 @@ package net.bball_262.hydromining.mixins;
 import net.bball_262.hydromining.blocks.ModBlocks;
 import net.bball_262.hydromining.blocks.block.DirtLayerBlock;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -31,6 +35,22 @@ public class ShovelItemMixin {
                     level.destroyBlock(context.getClickedPos(), false);
                     level.setBlock(context.getClickedPos(), ModBlocks.DIRT_LAYER.get().defaultBlockState()
                                     .setValue(DirtLayerBlock.LAYERS, 7), 3);
+
+                    if (!player.isCreative()) {
+                        RandomSource random = RandomSource.create();
+
+                        ItemEntity dirtEntity = new ItemEntity(level,
+                                context.getClickedPos().getX() + 0.5F,
+                                context.getClickedPos().getY() + 0.5F,
+                                context.getClickedPos().getZ() + 0.5F,
+                                new ItemStack(ModBlocks.DIRT_LAYER),
+                                Mth.randomBetween(random, -1, 1) * 0.1D,
+                                Mth.randomBetween(random, -1, 1) * 0.1D,
+                                Mth.randomBetween(random, -1, 1) * 0.1D);
+
+                        level.addFreshEntity(dirtEntity);
+                    }
+
                     cir.setReturnValue(InteractionResult.SUCCESS);
                 } else if (blockState.is(ModBlocks.DIRT_LAYER)) {
                     level.destroyBlock(context.getClickedPos(), false);
@@ -40,6 +60,21 @@ public class ShovelItemMixin {
                     } else {
                         level.setBlock(context.getClickedPos(), blockState.setValue(DirtLayerBlock.LAYERS, Math.max(blockState.getValue(DirtLayerBlock.LAYERS) - 1, 0))
                                 .setValue(DirtLayerBlock.WATERLOGGED, blockState.getValue(DirtLayerBlock.WATERLOGGED)), 3);
+                    }
+
+                    if (!player.isCreative()) {
+                        RandomSource random = RandomSource.create();
+
+                        ItemEntity dirtEntity = new ItemEntity(level,
+                                context.getClickedPos().getX() + 0.5F,
+                                context.getClickedPos().getY() + 1F,
+                                context.getClickedPos().getZ() + 0.5F,
+                                new ItemStack(ModBlocks.DIRT_LAYER),
+                                Mth.randomBetween(random, -1, 1) * 0.1D,
+                                Mth.randomBetween(random, -1, 1) * 0.1D,
+                                Mth.randomBetween(random, -1, 1) * 0.1D);
+
+                        level.addFreshEntity(dirtEntity);
                     }
 
                     cir.setReturnValue(InteractionResult.SUCCESS);

@@ -22,6 +22,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BrushItemMixin {
     @Inject(method = "onUseTick", at = @At("HEAD"), cancellable = true)
     private void onUseTick(Level level, LivingEntity livingEntity, ItemStack stack, int remainingUseDuration, CallbackInfo ci) {
+        BrushItem brush = (BrushItem)(Object)this;
+
         if (!level.isClientSide && remainingUseDuration >= 0 && livingEntity instanceof Player player) {
             HitResult hitResult = calculateHitResult(player);
             if (hitResult instanceof BlockHitResult blockHitResult) {
@@ -29,8 +31,8 @@ public class BrushItemMixin {
                     BlockState blockState = level.getBlockState(blockHitResult.getBlockPos());
 
                     if (blockState.getBlock() instanceof DirtLayerBlock dirtLayerBlock) {
-                        if (blockState.getValue(DirtLayerBlock.WATERLOGGED) || player.getOffhandItem().getItem().equals(Items.WATER_BUCKET)) {
-                            dirtLayerBlock.brush(blockHitResult, level, blockState);
+                        if (blockState.getValue(DirtLayerBlock.WATERLOGGED)) {
+                            dirtLayerBlock.brush(blockHitResult, level, blockState, stack, livingEntity);
                         }
                     }
                 }

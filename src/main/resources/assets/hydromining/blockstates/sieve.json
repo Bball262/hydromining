@@ -1,0 +1,358 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_mesh",
+        "uvlock": false
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_mesh",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_mesh",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_mesh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_side"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_side"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "down": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_bottom",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "down": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_bottom",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_bottom",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "down": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_bottom",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "up": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_bottom"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_bottom",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_bottom",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_bottom",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "up_l": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up_l": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up_l": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up_l": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "up_r": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up_r": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up_r": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up_r": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "down_l": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "down_l": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "down_l": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "down_l": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "down_r": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "down_r": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "down_r": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "down_r": "false"
+      },
+      "apply": {
+        "model": "hydromining:block/sieve_corner4",
+        "y": 270
+      }
+    }
+  ]
+}
